@@ -202,6 +202,7 @@ Create symlinks from the configuration files in :file:`/SalishSeaCast/SalishSeaN
 
     $ ln -s /SalishSeaCast/SalishSeaNowcast/sarracenia/default.conf $HOME/.config/default.conf
     $ ln -s /SalishSeaCast/SalishSeaNowcast/sarracenia/hrdps-continental-hpfx-v3.conf $HOME/.config/subscribe/hrdps-continental-hpfx-v3.conf
+    $ ln -s /SalishSeaCast/SalishSeaNowcast/sarracenia/hrdps-west-1km-dd-alpha-v3.conf $HOME/.config/subscribe/hrdps-west-1km-dd-alpha-v3.conf
     $ ln -s /SalishSeaCast/SalishSeaNowcast/sarracenia/hydrometric-hpfx-v3.conf $HOME/.config/subscribe/hydrometric-hpfx-v3.conf
 
 
@@ -213,6 +214,7 @@ rivers hydrometric files maintained by the `sarracenia client`_:
 
 .. code-block:: console
 
+    $ mkdir -p /SalishSeaCast/datamart/hrdps-continental
     $ mkdir -p /SalishSeaCast/datamart/hrdps-west
     $ mkdir -p /SalishSeaCast/datamart/hydrometric
 
