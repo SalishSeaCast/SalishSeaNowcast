@@ -559,7 +559,7 @@ class TestGribFileEventHandler:
     ):
         @attr.s
         class MockEvent:
-            dest_path = attr.ib()
+            src_path = attr.ib()
 
         grib_dir = tmp_path / config["weather"]["download"][resolution]["GRIB dir"]
         grib_dir.mkdir(parents=True)
@@ -588,7 +588,7 @@ class TestGribFileEventHandler:
         handler = collect_weather._GribFileEventHandler(
             expected_files, grib_forecast_dir, grp_name=config["file group"]
         )
-        handler.on_moved(MockEvent(dest_path=expected_file))
+        handler.on_attrib(MockEvent(src_path=expected_file))
 
         assert (
             grib_forecast_dir
@@ -605,7 +605,7 @@ class TestGribFileEventHandler:
     ):
         @attr.s
         class MockEvent:
-            dest_path = attr.ib()
+            src_path = attr.ib()
 
         grib_dir = tmp_path / config["weather"]["download"][resolution]["GRIB dir"]
         grib_dir.mkdir(parents=True)
@@ -628,13 +628,12 @@ class TestGribFileEventHandler:
         expected_files = {expected_file}
         grib_forecast_dir = grib_dir / "20181230" / "18"
         grib_forecast_dir.mkdir(parents=True)
-        grib_hour_dir = grib_forecast_dir / "043"
         caplog.set_level(logging.DEBUG)
 
         handler = collect_weather._GribFileEventHandler(
             expected_files, grib_forecast_dir, grp_name=config["file group"]
         )
-        handler.on_moved(MockEvent(dest_path="foo"))
+        handler.on_attrib(MockEvent(src_path="foo"))
 
         assert not caplog.records
         assert expected_file in expected_files

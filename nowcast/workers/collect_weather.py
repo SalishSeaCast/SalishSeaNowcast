@@ -213,8 +213,8 @@ def _move_file(expected_file, grib_forecast_dir, grp_name):
 
 class _GribFileEventHandler(watchdog.events.FileSystemEventHandler):
     """watchdog file system event handler that detects completion of HRDPS file downloads
-    when they move from .grib2.tmp to .grib2, and moves the .grib2 files to the atmospheric
-    forcing tree.
+    when the file metadata attributes are updated at the end of downloading, and moves the
+    .grib2 files to the atmospheric forcing tree.
     """
 
     def __init__(self, expected_files, grib_forecast_dir, grp_name):
@@ -223,10 +223,10 @@ class _GribFileEventHandler(watchdog.events.FileSystemEventHandler):
         self.grib_forecast_dir = grib_forecast_dir
         self.grp_name = grp_name
 
-    def on_moved(self, event):
-        super().on_moved(event)
-        if Path(event.dest_path) in self.expected_files:
-            expected_file = Path(event.dest_path)
+    def on_attrib(self, event):
+        super().on_attrib(event)
+        if Path(event.src_path) in self.expected_files:
+            expected_file = Path(event.src_path)
             _move_file(expected_file, self.grib_forecast_dir, self.grp_name)
             self.expected_files.remove(expected_file)
 
