@@ -198,7 +198,7 @@ class TestConfig:
         assert (
             weather_download["GRIB dir"] == "/results/forcing/atmospheric/GEM1.0/GRIB/"
         )
-        assert weather_download["forecast duration"] == 36
+        assert weather_download["forecast duration"] == 48
         assert (
             weather_download["ECCC file template"]
             == "CMC_hrdps_west_{variable}_rotated_latlon0.009x0.009_{date}T{forecast}Z_P{hour}-00.grib2"

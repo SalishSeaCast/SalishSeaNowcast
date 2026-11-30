@@ -82,7 +82,7 @@ weather:
         - PRATE_SFC_0  # precipitation rate at ground level (for VHFR FVCOM)
         - PRMSL_MSL_0  # atmospheric pressure at mean sea level
       # ECCC HRDPS 1km west domain forecast duration
-      forecast duration: 36  # hours
+      forecast duration: 48  # hours
 
   # Destination directory for NEMO forcing files generated from GRIB2 files
   ops dir: /results/forcing/atmospheric/continental2.5/nemo_forcing/
