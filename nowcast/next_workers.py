@@ -174,6 +174,7 @@ def after_collect_weather(msg, config, checklist):
                 [
                     NextWorker("nowcast.workers.collect_weather", args=["12", "2.5km"]),
                     NextWorker("nowcast.workers.crop_gribs", args=["12"]),
+                    NextWorker("nowcast.workers.collect_weather", args=["12", "1km"]),
                 ]
             )
             return next_workers, race_condition_workers
@@ -200,13 +201,12 @@ def after_collect_weather(msg, config, checklist):
             )
             next_workers["success 2.5km 18"].extend(
                 [
-                    NextWorker("nowcast.workers.download_weather", args=["00", "1km"]),
-                    NextWorker("nowcast.workers.download_weather", args=["12", "1km"]),
                     NextWorker("nowcast.workers.collect_weather", args=["00", "2.5km"]),
                     NextWorker(
                         "nowcast.workers.crop_gribs",
                         args=["00", "--fcst-date", fcst_date],
                     ),
+                    NextWorker("nowcast.workers.collect_weather", args=["00", "1km"]),
                 ]
             )
     return next_workers[msg.type]

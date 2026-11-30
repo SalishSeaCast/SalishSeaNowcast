@@ -334,6 +334,9 @@ class TestAfterCollectWeather:
                 "nowcast.workers.collect_weather", ["12", "2.5km"], host="localhost"
             ),
             NextWorker("nowcast.workers.crop_gribs", ["12"], host="localhost"),
+            NextWorker(
+                "nowcast.workers.collect_weather", args=["12", "1km"], host="localhost"
+            ),
         ]
         assert workers == expected
         assert race_condition_workers == {
@@ -383,22 +386,15 @@ class TestAfterCollectWeather:
         )
         expected = [
             NextWorker(
-                "nowcast.workers.download_weather",
-                ["00", "1km"],
-                host="localhost",
-            ),
-            NextWorker(
-                "nowcast.workers.download_weather",
-                ["12", "1km"],
-                host="localhost",
-            ),
-            NextWorker(
                 "nowcast.workers.collect_weather", ["00", "2.5km"], host="localhost"
             ),
             NextWorker(
                 "nowcast.workers.crop_gribs",
                 ["00", "--fcst-date", "2023-07-30"],
                 host="localhost",
+            ),
+            NextWorker(
+                "nowcast.workers.collect_weather", args=["00", "1km"], host="localhost"
             ),
         ]
         assert workers == expected
