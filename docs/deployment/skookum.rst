@@ -192,7 +192,7 @@ Create :file:`$HOME/.config/credentials.conf` file containing:
 
     amqps://user:password@hpfx.collab.science.gc.ca
     amqps://user:password@dd.weather.gc.ca
-    amqp://user:password@dd.alpha.meteo.gc.ca
+    amqps://user:password@dd.alpha.meteo.gc.ca
 
 where ``user:password`` are the credentials provided by MSC Datamart.
 
