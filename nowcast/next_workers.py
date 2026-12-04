@@ -165,6 +165,13 @@ def after_collect_weather(msg, config, checklist):
                     ),
                 ]
             )
+    if msg.type.endswith("1km 00"):
+        if msg.type.startswith("success"):
+            next_workers["success 1km 00"].extend(
+                [
+                    NextWorker("nowcast.workers.collect_weather", args=["12", "1km"]),
+                ]
+            )
     if msg.type.endswith("2.5km 06"):
         if msg.type.startswith("success"):
             next_workers, race_condition_workers = after_download_weather(
@@ -174,7 +181,6 @@ def after_collect_weather(msg, config, checklist):
                 [
                     NextWorker("nowcast.workers.collect_weather", args=["12", "2.5km"]),
                     NextWorker("nowcast.workers.crop_gribs", args=["12"]),
-                    NextWorker("nowcast.workers.collect_weather", args=["12", "1km"]),
                 ]
             )
             return next_workers, race_condition_workers
@@ -190,6 +196,13 @@ def after_collect_weather(msg, config, checklist):
                 ]
             )
             return next_workers, race_condition_workers
+    if msg.type.endswith("1km 12"):
+        if msg.type.startswith("success"):
+            next_workers["success 1km 12"].extend(
+                [
+                    NextWorker("nowcast.workers.collect_weather", args=["00", "1km"]),
+                ]
+            )
     if msg.type.endswith("2.5km 18"):
         if msg.type.startswith("success"):
             grib_dir = Path(checklist["weather forecast"]["18 2.5km"])
@@ -206,7 +219,6 @@ def after_collect_weather(msg, config, checklist):
                         "nowcast.workers.crop_gribs",
                         args=["00", "--fcst-date", fcst_date],
                     ),
-                    NextWorker("nowcast.workers.collect_weather", args=["00", "1km"]),
                 ]
             )
     return next_workers[msg.type]

@@ -296,6 +296,17 @@ class TestAfterCollectWeather:
         ]
         assert workers == expected
 
+    def test_success_1km_00(self, config, checklist):
+        workers = next_workers.after_collect_weather(
+            Message("collect_weather", "success 1km 00"), config, checklist
+        )
+        expected = [
+            NextWorker(
+                "nowcast.workers.collect_weather", args=["12", "1km"], host="localhost"
+            ),
+        ]
+        assert workers == expected
+
     def test_success_2_5_km_06(self, config, checklist, monkeypatch):
         def mock_now():
             return arrow.get("2018-12-27")
@@ -334,9 +345,6 @@ class TestAfterCollectWeather:
                 "nowcast.workers.collect_weather", ["12", "2.5km"], host="localhost"
             ),
             NextWorker("nowcast.workers.crop_gribs", ["12"], host="localhost"),
-            NextWorker(
-                "nowcast.workers.collect_weather", args=["12", "1km"], host="localhost"
-            ),
         ]
         assert workers == expected
         assert race_condition_workers == {
@@ -374,6 +382,17 @@ class TestAfterCollectWeather:
             "make_runoff_file",
         }
 
+    def test_success_1km_12(self, config, checklist, monkeypatch):
+        workers = next_workers.after_collect_weather(
+            Message("collect_weather", "success 1km 12"), config, checklist
+        )
+        expected = [
+            NextWorker(
+                "nowcast.workers.collect_weather", args=["00", "1km"], host="localhost"
+            ),
+        ]
+        assert workers == expected
+
     def test_success_2_5_km_18(self, config, checklist):
         workers = next_workers.after_collect_weather(
             Message("collect_weather", "success 2.5km 18"),
@@ -392,9 +411,6 @@ class TestAfterCollectWeather:
                 "nowcast.workers.crop_gribs",
                 ["00", "--fcst-date", "2023-07-30"],
                 host="localhost",
-            ),
-            NextWorker(
-                "nowcast.workers.collect_weather", args=["00", "1km"], host="localhost"
             ),
         ]
         assert workers == expected
