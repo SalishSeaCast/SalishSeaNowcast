@@ -286,7 +286,9 @@ class TestAfterCollectWeather:
         )
         expected = [
             NextWorker(
-                "nowcast.workers.collect_weather", ["06", "2.5km"], host="localhost"
+                "nowcast.workers.collect_weather",
+                ["06", "2.5km", "--fcst-date", "2023-08-04"],
+                host="localhost",
             ),
             NextWorker(
                 "nowcast.workers.crop_gribs",
@@ -298,11 +300,19 @@ class TestAfterCollectWeather:
 
     def test_success_1km_00(self, config, checklist):
         workers = next_workers.after_collect_weather(
-            Message("collect_weather", "success 1km 00"), config, checklist
+            Message("collect_weather", "success 1km 00"),
+            config,
+            checklist={
+                "weather forecast": {
+                    "00 1km": "forcing/atmospheric/GEM1.0/GRIB/20261204/00",
+                }
+            },
         )
         expected = [
             NextWorker(
-                "nowcast.workers.collect_weather", args=["12", "1km"], host="localhost"
+                "nowcast.workers.collect_weather",
+                args=["12", "1km", "--fcst-date", "2026-12-04"],
+                host="localhost",
             ),
         ]
         assert workers == expected
@@ -384,11 +394,19 @@ class TestAfterCollectWeather:
 
     def test_success_1km_12(self, config, checklist, monkeypatch):
         workers = next_workers.after_collect_weather(
-            Message("collect_weather", "success 1km 12"), config, checklist
+            Message("collect_weather", "success 1km 12"),
+            config,
+            checklist={
+                "weather forecast": {
+                    "12 1km": "forcing/atmospheric/GEM1.0/GRIB/20261204/12",
+                }
+            },
         )
         expected = [
             NextWorker(
-                "nowcast.workers.collect_weather", args=["00", "1km"], host="localhost"
+                "nowcast.workers.collect_weather",
+                args=["00", "1km", "--fcst-date", "2026-12-05"],
+                host="localhost",
             ),
         ]
         assert workers == expected
@@ -405,7 +423,9 @@ class TestAfterCollectWeather:
         )
         expected = [
             NextWorker(
-                "nowcast.workers.collect_weather", ["00", "2.5km"], host="localhost"
+                "nowcast.workers.collect_weather",
+                ["00", "2.5km", "--fcst-date", "2023-07-30"],
+                host="localhost",
             ),
             NextWorker(
                 "nowcast.workers.crop_gribs",

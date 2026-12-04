@@ -118,14 +118,12 @@ class TestMain:
         assert worker.cli.parser._actions[5].default is False
         assert worker.cli.parser._actions[5].help
 
-    def test_add_backfill_date_option(self, mock_worker):
+    def test_add_fcst_date_option(self, mock_worker):
         worker = collect_weather.main()
-        assert worker.cli.parser._actions[6].dest == "backfill_date"
+        assert worker.cli.parser._actions[6].dest == "fcst_date"
         expected = nemo_nowcast.cli.CommandLineInterface.arrow_date
         assert worker.cli.parser._actions[6].type == expected
-        assert worker.cli.parser._actions[6].default == arrow.now().floor("day").shift(
-            days=-1
-        )
+        assert worker.cli.parser._actions[6].default == arrow.now().floor("day")
         assert worker.cli.parser._actions[6].help
 
 
@@ -225,27 +223,25 @@ class TestConfig:
 
 
 @pytest.mark.parametrize(
-    "forecast, resolution, utcnow, forecast_date",
+    "forecast, resolution, fcst_date, forecast_date",
     (
-        ("00", "2.5km", "2018-12-29 03:58:43", "2018-12-29"),
-        ("06", "2.5km", "2018-12-28 09:59:43", "2018-12-28"),
-        ("12", "2.5km", "2018-12-28 15:56:43", "2018-12-28"),
-        ("18", "2.5km", "2018-12-28 21:54:43", "2018-12-28"),
-        ("00", "1km", "2020-02-20 03:58:43", "2020-02-20"),
-        ("12", "1km", "2020-02-20 15:56:43", "2020-02-20"),
+        ("00", "2.5km", arrow.get("2018-12-29"), "2018-12-29"),
+        ("06", "2.5km", arrow.get("2018-12-28"), "2018-12-28"),
+        ("12", "2.5km", arrow.get("2018-12-28"), "2018-12-28"),
+        ("18", "2.5km", arrow.get("2018-12-28"), "2018-12-28"),
+        ("00", "1km", arrow.get("2026-12-04"), "2026-12-04"),
+        ("12", "1km", arrow.get("2026-12-05"), "2026-12-05"),
     ),
 )
 class TestSuccess:
     """Unit tests for success() function."""
 
     def test_success(
-        self, forecast, resolution, utcnow, forecast_date, caplog, monkeypatch
+        self, forecast, resolution, fcst_date, forecast_date, caplog, monkeypatch
     ):
-        def mock_utcnow():
-            return arrow.get(utcnow)
-
-        monkeypatch.setattr(collect_weather.arrow, "utcnow", mock_utcnow)
-        parsed_args = SimpleNamespace(forecast=forecast, resolution=resolution)
+        parsed_args = SimpleNamespace(
+            forecast=forecast, resolution=resolution, fcst_date=fcst_date
+        )
         caplog.set_level(logging.DEBUG)
 
         msg_type = collect_weather.success(parsed_args)
@@ -257,27 +253,25 @@ class TestSuccess:
 
 
 @pytest.mark.parametrize(
-    "forecast, resolution, utcnow, forecast_date",
+    "forecast, resolution, fcst_date, forecast_date",
     (
-        ("00", "2.5km", "2018-12-29 03:58:43", "2018-12-29"),
-        ("06", "2.5km", "2018-12-28 09:59:43", "2018-12-28"),
-        ("12", "2.5km", "2018-12-28 15:56:43", "2018-12-28"),
-        ("18", "2.5km", "2018-12-28 21:54:43", "2018-12-28"),
-        ("00", "1km", "2020-02-10 03:58:43", "2020-02-10"),
-        ("12", "1km", "2020-02-10 15:56:43", "2020-02-10"),
+        ("00", "2.5km", arrow.get("2018-12-29"), "2018-12-29"),
+        ("06", "2.5km", arrow.get("2018-12-28"), "2018-12-28"),
+        ("12", "2.5km", arrow.get("2018-12-28"), "2018-12-28"),
+        ("18", "2.5km", arrow.get("2018-12-28"), "2018-12-28"),
+        ("00", "1km", arrow.get("2026-12-04"), "2026-12-04"),
+        ("12", "1km", arrow.get("2026-12-05"), "2026-12-05"),
     ),
 )
 class TestFailure:
     """Unit tests for failure() function."""
 
     def test_failure(
-        self, forecast, resolution, utcnow, forecast_date, caplog, monkeypatch
+        self, forecast, resolution, fcst_date, forecast_date, caplog, monkeypatch
     ):
-        def mock_utcnow():
-            return arrow.get(utcnow)
-
-        monkeypatch.setattr(collect_weather.arrow, "utcnow", mock_utcnow)
-        parsed_args = SimpleNamespace(forecast=forecast, resolution=resolution)
+        parsed_args = SimpleNamespace(
+            forecast=forecast, resolution=resolution, fcst_date=fcst_date
+        )
         caplog.set_level(logging.DEBUG)
 
         msg_type = collect_weather.failure(parsed_args)
@@ -334,7 +328,7 @@ class TestCollectWeather:
             forecast=forecast,
             resolution=resolution,
             backfill=True,
-            backfill_date=arrow.get("2020-05-04"),
+            fcst_date=arrow.get("2020-05-04"),
         )
         caplog.set_level(logging.DEBUG)
 
@@ -357,21 +351,21 @@ class TestCollectWeather:
         assert checklist == expected
 
     @pytest.mark.parametrize(
-        "forecast, resolution, utcnow, forecast_date",
+        "forecast, resolution, fcst_date, forecast_date",
         (
-            ("00", "2.5km", "2018-12-29 03:58:43", "20181229"),
-            ("06", "2.5km", "2018-12-28 09:59:43", "20181228"),
-            ("12", "2.5km", "2018-12-28 15:56:43", "20181228"),
-            ("18", "2.5km", "2018-12-28 21:54:43", "20181228"),
-            ("00", "1km", "2020-02-10 03:58:43", "20200210"),
-            ("12", "1km", "2020-02-10 15:56:43", "20200210"),
+            ("00", "2.5km", "2018-12-29", "20181229"),
+            ("06", "2.5km", "2018-12-28", "20181228"),
+            ("12", "2.5km", "2018-12-28", "20181228"),
+            ("18", "2.5km", "2018-12-28", "20181228"),
+            ("00", "1km", "2026-12-04", "20261204"),
+            ("12", "1km", "2026-12-05", "20261205"),
         ),
     )
     def test_checklist_observer(
         self,
         forecast,
         resolution,
-        utcnow,
+        fcst_date,
         forecast_date,
         mock_calc_expected_files,
         config,
@@ -379,11 +373,6 @@ class TestCollectWeather:
         tmp_path,
         monkeypatch,
     ):
-        def mock_utcnow():
-            return arrow.get(utcnow)
-
-        monkeypatch.setattr(collect_weather.arrow, "utcnow", mock_utcnow)
-
         class MockObserver:
             def schedule(self, event_handler, path, recursive):
                 pass
@@ -410,7 +399,10 @@ class TestCollectWeather:
         grp_name = grp.getgrgid(os.getgid()).gr_name
         monkeypatch.setitem(config, "file group", grp_name)
         parsed_args = SimpleNamespace(
-            forecast=forecast, resolution=resolution, backfill=False
+            forecast=forecast,
+            resolution=resolution,
+            backfill=False,
+            fcst_date=arrow.get(fcst_date),
         )
         caplog.set_level(logging.DEBUG)
 
@@ -429,36 +421,38 @@ class TestCollectWeather:
 
 
 @pytest.mark.parametrize(
-    "forecast, resolution, utcnow",
+    "forecast, resolution, forecast_yyyymmdd",
     (
-        ("00", "2.5 km", arrow.get("2018-12-29 03:58:43")),
-        ("06", "2.5 km", arrow.get("2018-12-28 09:59:43")),
-        ("12", "2.5 km", arrow.get("2018-12-28 15:56:43")),
-        ("18", "2.5 km", arrow.get("2018-12-28 21:54:43")),
-        ("00", "1 km", arrow.get("2020-02-10 03:58:43")),
-        ("12", "1 km", arrow.get("2020-02-10 15:56:43")),
+        ("00", "2.5 km", "2018-12-29"),
+        ("06", "2.5 km", "2018-12-28"),
+        ("12", "2.5 km", "2018-12-28"),
+        ("18", "2.5 km", "2018-12-28"),
+        ("00", "1 km", "2026-12-04"),
+        ("12", "1 km", "2026-12-05"),
     ),
 )
 class TestCalcExpectedFiles:
     """Unit tests for _calc_expected_files() function."""
 
     def test_expected_files(
-        self, forecast, resolution, utcnow, config, prod_config, caplog, monkeypatch
+        self,
+        forecast,
+        resolution,
+        forecast_yyyymmdd,
+        config,
+        prod_config,
+        caplog,
+        monkeypatch,
     ):
-        def mock_utcnow():
-            return arrow.get(utcnow)
-
-        monkeypatch.setattr(collect_weather.arrow, "utcnow", mock_utcnow)
         datamart_dir = Path(config["weather"]["download"][resolution]["datamart dir"])
-        forecast_date = utcnow.shift(hours=-int(forecast)).format("YYYYMMDD")
         caplog.set_level(logging.DEBUG)
 
         expected_files = collect_weather._calc_expected_files(
-            datamart_dir, forecast, forecast_date, resolution, config
+            datamart_dir, forecast, forecast_yyyymmdd, resolution, config
         )
 
         assert caplog.records[0].levelname == "DEBUG"
-        expected = f"calculated set of expected file paths for {resolution} {forecast_date}/{forecast}"
+        expected = f"calculated set of expected file paths for {resolution} {forecast_yyyymmdd}/{forecast}"
         assert caplog.messages[0] == expected
         forecast_duration = config["weather"]["download"][resolution][
             "forecast duration"
@@ -475,7 +469,7 @@ class TestCalcExpectedFiles:
             var_files = {
                 file_template.format(
                     variable=var,
-                    date=forecast_date,
+                    date=forecast_yyyymmdd,
                     forecast=forecast,
                     hour=forecast_hour,
                 )

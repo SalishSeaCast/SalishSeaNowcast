@@ -60,9 +60,9 @@ def main():
         ),
     )
     worker.cli.add_date_option(
-        "--backfill-date",
-        default=arrow.now().floor("day").shift(days=-1),
-        help="Prior date to collect forecast files for.",
+        "--fcst-date",
+        default=arrow.now().floor("day"),
+        help="Forecast date to collect files for.",
     )
     worker.run(collect_weather, success, failure)
     return worker
@@ -75,9 +75,9 @@ def success(parsed_args):
     :return: Nowcast system message type
     :rtype: str
     """
-    forecast_date = arrow.utcnow().shift(hours=-int(parsed_args.forecast))
+    fcast_date = parsed_args.fcst_date
     logger.info(
-        f"{forecast_date.format('YYYY-MM-DD')} {parsed_args.resolution} weather forecast "
+        f"{fcast_date.format('YYYY-MM-DD')} {parsed_args.resolution} weather forecast "
         f"{parsed_args.forecast} collection complete"
     )
     return f"success {parsed_args.resolution} {parsed_args.forecast}"
@@ -90,9 +90,9 @@ def failure(parsed_args):
     :return: Nowcast system message type
     :rtype: str
     """
-    forecast_date = arrow.utcnow().shift(hours=-int(parsed_args.forecast))
+    fcast_date = parsed_args.fcst_date
     logger.critical(
-        f"{forecast_date.format('YYYY-MM-DD')} {parsed_args.resolution} weather forecast "
+        f"{fcast_date.format('YYYY-MM-DD')} {parsed_args.resolution} weather forecast "
         f"{parsed_args.forecast} collection failed"
     )
     return f"failure {parsed_args.resolution} {parsed_args.forecast}"
@@ -108,11 +108,7 @@ def collect_weather(parsed_args, config, *args):
     """
     forecast = parsed_args.forecast
     resolution = parsed_args.resolution.replace("km", " km")
-    forecast_yyyymmdd = (
-        parsed_args.backfill_date.format("YYYYMMDD")
-        if parsed_args.backfill
-        else arrow.utcnow().shift(hours=-int(forecast) + 4).format("YYYYMMDD")
-    )
+    forecast_yyyymmdd = parsed_args.fcst_date.format("YYYYMMDD")
     datamart_dir = Path(config["weather"]["download"][resolution]["datamart dir"])
     grib_dir = Path(config["weather"]["download"][resolution]["GRIB dir"])
     grp_name = config["file group"]
@@ -128,7 +124,7 @@ def collect_weather(parsed_args, config, *args):
 
     if parsed_args.backfill:
         logger.info(
-            f"starting to move {parsed_args.backfill_date.format('YYYY-MM-DD')} files from {datamart_dir / forecast}/"
+            f"starting to move {parsed_args.fcst_date.format('YYYY-MM-DD')} files from {datamart_dir / forecast}/"
         )
         for expected_file in expected_files:
             _move_file(expected_file, grib_dir / forecast_yyyymmdd / forecast, grp_name)
