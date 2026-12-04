@@ -54,7 +54,10 @@ def main():
     worker.cli.add_argument(
         "--backfill",
         action="store_true",
-        help="Download forecast files for previous day's date.",
+        help=(
+            "Move forecast files immediately instead of waiting for downloads. "
+            "This is intended for use in recovery from automation failures."
+        ),
     )
     worker.cli.add_date_option(
         "--backfill-date",
