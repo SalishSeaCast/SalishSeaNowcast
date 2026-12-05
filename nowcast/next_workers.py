@@ -158,10 +158,26 @@ def after_collect_weather(msg, config, checklist):
             fcst_date = arrow.get(fcst_date_yyyymmdd, "YYYYMMDD").format("YYYY-MM-DD")
             next_workers["success 2.5km 00"].extend(
                 [
-                    NextWorker("nowcast.workers.collect_weather", args=["06", "2.5km"]),
+                    NextWorker(
+                        "nowcast.workers.collect_weather",
+                        args=["06", "2.5km", "--fcst-date", fcst_date],
+                    ),
                     NextWorker(
                         "nowcast.workers.crop_gribs",
                         args=["06", "--fcst-date", fcst_date],
+                    ),
+                ]
+            )
+    if msg.type.endswith("1km 00"):
+        if msg.type.startswith("success"):
+            grib_dir = Path(checklist["weather forecast"]["00 1km"])
+            fcst_date_yyyymmdd = grib_dir.parent.stem
+            fcst_date = arrow.get(fcst_date_yyyymmdd, "YYYYMMDD").format("YYYY-MM-DD")
+            next_workers["success 1km 00"].extend(
+                [
+                    NextWorker(
+                        "nowcast.workers.collect_weather",
+                        args=["12", "1km", "--fcst-date", fcst_date],
                     ),
                 ]
             )
@@ -189,6 +205,23 @@ def after_collect_weather(msg, config, checklist):
                 ]
             )
             return next_workers, race_condition_workers
+    if msg.type.endswith("1km 12"):
+        if msg.type.startswith("success"):
+            grib_dir = Path(checklist["weather forecast"]["12 1km"])
+            fcst_date_yyyymmdd = grib_dir.parent.stem
+            fcst_date = (
+                arrow.get(fcst_date_yyyymmdd, "YYYYMMDD")
+                .shift(days=+1)
+                .format("YYYY-MM-DD")
+            )
+            next_workers["success 1km 12"].extend(
+                [
+                    NextWorker(
+                        "nowcast.workers.collect_weather",
+                        args=["00", "1km", "--fcst-date", fcst_date],
+                    ),
+                ]
+            )
     if msg.type.endswith("2.5km 18"):
         if msg.type.startswith("success"):
             grib_dir = Path(checklist["weather forecast"]["18 2.5km"])
@@ -200,9 +233,10 @@ def after_collect_weather(msg, config, checklist):
             )
             next_workers["success 2.5km 18"].extend(
                 [
-                    NextWorker("nowcast.workers.download_weather", args=["00", "1km"]),
-                    NextWorker("nowcast.workers.download_weather", args=["12", "1km"]),
-                    NextWorker("nowcast.workers.collect_weather", args=["00", "2.5km"]),
+                    NextWorker(
+                        "nowcast.workers.collect_weather",
+                        args=["00", "2.5km", "--fcst-date", fcst_date],
+                    ),
                     NextWorker(
                         "nowcast.workers.crop_gribs",
                         args=["00", "--fcst-date", fcst_date],
