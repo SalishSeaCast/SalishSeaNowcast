@@ -838,7 +838,13 @@ logging:
     disable_existing_loggers: False
     formatters:
       simple:
+        '()': nemo_nowcast.log_aggregator.URLMaskingFormatter
         format: '%(asctime)s %(levelname)s [%(name)s] %(message)s'
+        sensitive_params:
+          - token
+          - api_key
+          - password
+          - secret
     handlers:
       console:
         class: logging.StreamHandler
