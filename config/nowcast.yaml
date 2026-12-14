@@ -800,7 +800,13 @@ logging:
     disable_existing_loggers: False
     formatters:
       simple:
+        '()': nemo_nowcast.log_aggregator.URLMaskingFormatter
         format: '%(asctime)s %(levelname)s [%(logger_name)s] %(message)s'
+        sensitive_params:
+          - token
+          - api_key
+          - password
+          - secret
     handlers:
       info_text:
         class: logging.handlers.RotatingFileHandler
