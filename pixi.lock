@@ -18546,6 +18546,7 @@ packages:
   - gitpython
   - gsw
   - h5netcdf
+  - h5py
   - httpx
   - lxml
   - mako
