@@ -370,7 +370,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - pypi: ./
-      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#155f2b3ce0d86f7b4025da361722774b37bc02bb
+      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#02dcf1b28dda9cc30f616e55a196ee2c08494cf7
       - pypi: git+https://github.com/SalishSeaCast/NEMO-Cmd.git#f9d8702f38527701617b6dce75b1599fb5c35839
       - pypi: git+https://github.com/SalishSeaCast/SalishSeaCmd.git#e94b696feb3c8c0971cec27478890ea543836962
       - pypi: git+https://github.com/SalishSeaCast/tools.git?subdirectory=SalishSeaTools#1209a792c934930ff4aea416f3084fd921bf776d
@@ -670,7 +670,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-ng-2.3.3-h646e873_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.5.7-hbc1a06c_7.conda
       - pypi: ./
-      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#155f2b3ce0d86f7b4025da361722774b37bc02bb
+      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#02dcf1b28dda9cc30f616e55a196ee2c08494cf7
       - pypi: git+https://github.com/SalishSeaCast/NEMO-Cmd.git#f9d8702f38527701617b6dce75b1599fb5c35839
       - pypi: git+https://github.com/SalishSeaCast/SalishSeaCmd.git#e94b696feb3c8c0971cec27478890ea543836962
       - pypi: git+https://github.com/SalishSeaCast/tools.git?subdirectory=SalishSeaTools#1209a792c934930ff4aea416f3084fd921bf776d
@@ -1115,7 +1115,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - pypi: ./
-      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#155f2b3ce0d86f7b4025da361722774b37bc02bb
+      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#02dcf1b28dda9cc30f616e55a196ee2c08494cf7
       - pypi: git+https://github.com/SalishSeaCast/NEMO-Cmd.git#f9d8702f38527701617b6dce75b1599fb5c35839
       - pypi: git+https://github.com/SalishSeaCast/SalishSeaCmd.git#e94b696feb3c8c0971cec27478890ea543836962
       - pypi: git+https://github.com/SalishSeaCast/tools.git?subdirectory=SalishSeaTools#1209a792c934930ff4aea416f3084fd921bf776d
@@ -1494,7 +1494,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-ng-2.3.3-h646e873_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - pypi: ./
-      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#155f2b3ce0d86f7b4025da361722774b37bc02bb
+      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#02dcf1b28dda9cc30f616e55a196ee2c08494cf7
       - pypi: git+https://github.com/SalishSeaCast/NEMO-Cmd.git#f9d8702f38527701617b6dce75b1599fb5c35839
       - pypi: git+https://github.com/SalishSeaCast/SalishSeaCmd.git#e94b696feb3c8c0971cec27478890ea543836962
       - pypi: git+https://github.com/SalishSeaCast/tools.git?subdirectory=SalishSeaTools#1209a792c934930ff4aea416f3084fd921bf776d
@@ -1881,7 +1881,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - pypi: ./
-      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#155f2b3ce0d86f7b4025da361722774b37bc02bb
+      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#02dcf1b28dda9cc30f616e55a196ee2c08494cf7
       - pypi: git+https://github.com/SalishSeaCast/NEMO-Cmd.git#f9d8702f38527701617b6dce75b1599fb5c35839
       - pypi: git+https://github.com/SalishSeaCast/SalishSeaCmd.git#e94b696feb3c8c0971cec27478890ea543836962
       - pypi: git+https://github.com/SalishSeaCast/tools.git?subdirectory=SalishSeaTools#1209a792c934930ff4aea416f3084fd921bf776d
@@ -2202,7 +2202,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-ng-2.3.3-h646e873_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - pypi: ./
-      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#155f2b3ce0d86f7b4025da361722774b37bc02bb
+      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#02dcf1b28dda9cc30f616e55a196ee2c08494cf7
       - pypi: git+https://github.com/SalishSeaCast/NEMO-Cmd.git#f9d8702f38527701617b6dce75b1599fb5c35839
       - pypi: git+https://github.com/SalishSeaCast/SalishSeaCmd.git#e94b696feb3c8c0971cec27478890ea543836962
       - pypi: git+https://github.com/SalishSeaCast/tools.git?subdirectory=SalishSeaTools#1209a792c934930ff4aea416f3084fd921bf776d
@@ -2725,7 +2725,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zope.deprecation-4.4.0-py_0.tar.bz2
       - pypi: ./
-      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#155f2b3ce0d86f7b4025da361722774b37bc02bb
+      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#02dcf1b28dda9cc30f616e55a196ee2c08494cf7
       - pypi: git+https://github.com/SalishSeaCast/NEMO-Cmd.git#f9d8702f38527701617b6dce75b1599fb5c35839
       - pypi: git+https://github.com/SalishSeaCast/SalishSeaCmd.git#e94b696feb3c8c0971cec27478890ea543836962
       - pypi: git+https://github.com/SalishSeaCast/salishsea-site.git#ce0fac06f650d9987c0883686520c9cea5065cdb
@@ -3182,7 +3182,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zope.interface-8.7-py314h17af80e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - pypi: ./
-      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#155f2b3ce0d86f7b4025da361722774b37bc02bb
+      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#02dcf1b28dda9cc30f616e55a196ee2c08494cf7
       - pypi: git+https://github.com/SalishSeaCast/NEMO-Cmd.git#f9d8702f38527701617b6dce75b1599fb5c35839
       - pypi: git+https://github.com/SalishSeaCast/SalishSeaCmd.git#e94b696feb3c8c0971cec27478890ea543836962
       - pypi: git+https://github.com/SalishSeaCast/salishsea-site.git#ce0fac06f650d9987c0883686520c9cea5065cdb
@@ -3629,7 +3629,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - pypi: ./
-      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#155f2b3ce0d86f7b4025da361722774b37bc02bb
+      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#02dcf1b28dda9cc30f616e55a196ee2c08494cf7
       - pypi: git+https://github.com/SalishSeaCast/NEMO-Cmd.git#f9d8702f38527701617b6dce75b1599fb5c35839
       - pypi: git+https://github.com/SalishSeaCast/SalishSeaCmd.git#e94b696feb3c8c0971cec27478890ea543836962
       - pypi: git+https://github.com/SalishSeaCast/tools.git?subdirectory=SalishSeaTools#1209a792c934930ff4aea416f3084fd921bf776d
@@ -3940,7 +3940,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-ng-2.3.3-h646e873_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - pypi: ./
-      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#155f2b3ce0d86f7b4025da361722774b37bc02bb
+      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#02dcf1b28dda9cc30f616e55a196ee2c08494cf7
       - pypi: git+https://github.com/SalishSeaCast/NEMO-Cmd.git#f9d8702f38527701617b6dce75b1599fb5c35839
       - pypi: git+https://github.com/SalishSeaCast/SalishSeaCmd.git#e94b696feb3c8c0971cec27478890ea543836962
       - pypi: git+https://github.com/SalishSeaCast/tools.git?subdirectory=SalishSeaTools#1209a792c934930ff4aea416f3084fd921bf776d
@@ -4316,7 +4316,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - pypi: ./
-      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#155f2b3ce0d86f7b4025da361722774b37bc02bb
+      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#02dcf1b28dda9cc30f616e55a196ee2c08494cf7
       - pypi: git+https://github.com/SalishSeaCast/NEMO-Cmd.git#f9d8702f38527701617b6dce75b1599fb5c35839
       - pypi: git+https://github.com/SalishSeaCast/SalishSeaCmd.git#e94b696feb3c8c0971cec27478890ea543836962
       - pypi: git+https://github.com/SalishSeaCast/tools.git?subdirectory=SalishSeaTools#1209a792c934930ff4aea416f3084fd921bf776d
@@ -4626,7 +4626,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-ng-2.3.3-h646e873_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.5.7-hbc1a06c_7.conda
       - pypi: ./
-      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#155f2b3ce0d86f7b4025da361722774b37bc02bb
+      - pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#02dcf1b28dda9cc30f616e55a196ee2c08494cf7
       - pypi: git+https://github.com/SalishSeaCast/NEMO-Cmd.git#f9d8702f38527701617b6dce75b1599fb5c35839
       - pypi: git+https://github.com/SalishSeaCast/SalishSeaCmd.git#e94b696feb3c8c0971cec27478890ea543836962
       - pypi: git+https://github.com/SalishSeaCast/tools.git?subdirectory=SalishSeaTools#1209a792c934930ff4aea416f3084fd921bf776d
@@ -18582,7 +18582,7 @@ packages:
   - watchdog
   - xarray
   requires_python: '>=3.14'
-- pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#155f2b3ce0d86f7b4025da361722774b37bc02bb
+- pypi: git+https://github.com/43ravens/NEMO_Nowcast.git#02dcf1b28dda9cc30f616e55a196ee2c08494cf7
   name: nemo-nowcast
   version: 26.2.dev0
   requires_dist:
@@ -18592,7 +18592,7 @@ packages:
   - pyzmq
   - requests
   - schedule
-  - sentry-sdk
+  - sentry-sdk>=3.1.0,<4
   - supervisor
   - sphinx ; extra == 'docs'
   - coverage ; extra == 'test'
