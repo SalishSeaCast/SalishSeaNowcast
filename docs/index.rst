@@ -32,7 +32,7 @@ Environment and Climate Change Canada `High Resolution Deterministic Prediction 
 operational GEM 2.5km resolution model.
 
 .. _SalishSeaCast ocean models: https://salishsea.eos.ubc.ca/nemo/
-.. _High Resolution Deterministic Prediction System (HRDPS): https://eccc-msc.github.io/open-data/msc-data/nwp_hrdps/readme_hrdps_en/
+.. _High Resolution Deterministic Prediction System (HRDPS): https://eccc-msc.github.io/open-data/en/msc-data/nwp_hrdps/readme_hrdps/
 
 The runs are automated using an asynchronous,
 distributed,
